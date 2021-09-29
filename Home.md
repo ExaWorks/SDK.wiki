@@ -36,7 +36,7 @@ spack create https://github.com/radical-cybertools/radical.pilot/archive/refs/ta
 - Function call `depends_on` lists hard requirements, not soft preferences;
 - Not supported version of the package should be described with `deprecated=True` set and shouldn't be removed from the recipe;
 ##### 4. Submit created package recipe
-1. Fork Spack GitHhub repository (https://github.com/spack/spack.git);
+1. Fork Spack GitHub repository (https://github.com/spack/spack.git);
 2. Submit created package back to Spack as a Pull Request;
 
 Spack packages list: https://spack.readthedocs.io/en/latest/package_list.html
