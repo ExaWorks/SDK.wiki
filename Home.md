@@ -2,6 +2,18 @@
 
 ## Continuous Integration
 
+### LLNL CI
+
+The SDK components are tested on LLNL machines using Gitlab Continuous Integration pipelines. The pipe consists of two parallel testing tracks: Container testing and bare metal testing by way of Spack.  
+
+#### Container Testing 
+
+Container tests are carried out through a 3 stage pipeline to build base and core images, and run the test suite. The pipeline uses a parallel matrix to build the SDK components with different hyper-parameters, varying the OS and MPI flavor. The images are stored in Quay image repository. What appear to be network issues sometimes cause failure when accessing Quay, so retry logic was added to the pipeline in the event of this specific type of failure. 
+
+#### Bare Metal Testing with Spack
+
+Bare metal tests are carried out through a 2 stage pipeline. The Build stage utilizes Spack to build the ExaWorks meta package. What appear to be network issues sometimes cause failure during the build stage, so retry logic was added in the event of this specific type of failure. The error reads as a timeout error, but increasing or removing the Spack config connect_timeout does not solve the issue 
+
 ## Testing
 
 The SDK components are tested using the [Test Anything Protocol](https://en.wikipedia.org/wiki/Test_Anything_Protocol).
