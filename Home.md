@@ -8,11 +8,11 @@ The SDK components are tested on LLNL machines using Gitlab Continuous Integrati
 
 #### Container Testing 
 
-Container tests are carried out through a 3 stage pipeline to build base and core images, and run the test suite. The pipeline uses a parallel matrix to build the SDK components with different hyper-parameters, varying the OS and MPI flavor. The images are stored in Quay image repository. What appear to be network issues sometimes cause failure when accessing Quay, so retry logic was added to the pipeline in the event of this specific type of failure. 
+Container tests are carried out through a 3 stage pipeline to build base and core images, and run the test suite. The pipeline uses a parallel matrix to build the SDK components with different hyper-parameters, varying the OS and MPI flavor. The images are stored in Quay image repository. What appear to be network issues sometimes cause failure when accessing Quay, so retry logic was added to the pipeline in the event of this specific type of failure. Some future work on this effort may be to reduce the number of total containers created by combining all 4 core packages into the same container image. 
 
 #### Bare Metal Testing with Spack
 
-Bare metal tests are carried out through a 2 stage pipeline. The Build stage utilizes Spack to build the ExaWorks meta package. What appear to be network issues sometimes cause failure during the build stage, so retry logic was added in the event of this specific type of failure. The error reads as a timeout error, but increasing or removing the Spack config connect_timeout does not solve the issue 
+Bare metal tests are carried out through a 3 stage pipeline. The Build stage utilizes Spack to build the ExaWorks meta package. There seem to be intermittent issues when fetching packages with the default configuration, so changing the value for `url_fetch_method` to `curl` in the spack `config.yaml` is recommended. The test stage runs some basic smoke tests that are adapted from the container tests. These test will be expanded in the future. The third stage cleans and removes the spack environment. 
 
 ## Testing
 
